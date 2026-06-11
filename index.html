@@ -1,1 +1,505 @@
-<!doctype html><html><head><meta charset="utf-8"><title>FORM FOLLOWS FUNCTION</title></head><body><h1>GitHub Pages用</h1><p>index.html を差し替えてください。</p></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FORM美髪診断">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f7f3ec">
+<title>FORM FOLLOWS FUNCTION 美髪診断</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3ec;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif}
+header{background:#f7f3ec;border-bottom:1px solid #e5ddd2;position:sticky;top:0;z-index:3}
+h1{font-size:22px;margin:0;padding:16px 16px 2px;letter-spacing:.05em}
+.subhead{padding:0 16px 14px;color:#666;font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+h2{font-size:18px;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+label.choice{display:block;border:1px solid #e8e0d6;border-radius:12px;padding:11px;font-size:16px;background:#fff}
+input[type=checkbox],input[type=radio]{transform:scale(1.18);margin-right:8px}
+input[type=text],textarea{width:100%;font-size:17px;padding:12px;border:1px solid #ddd;border-radius:12px}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photo-box{border:1px solid #e8e0d6;border-radius:14px;padding:12px;background:#fff}
+.photo-box b{display:block;margin-bottom:8px}
+input[type=file]{width:100%;font-size:14px}
+.preview{width:100%;height:230px;object-fit:cover;border-radius:12px;background:#f1eee8;margin-top:10px;display:none}
+button{width:100%;font-size:18px;padding:14px;border:0;border-radius:14px;background:#222;color:#fff;margin-top:10px}
+button.sub{background:#8b7966}
+button.light{background:#eee;color:#222}
+.sheet{background:#fff;border:2px solid #222;padding:16px;margin:16px 0;color:#111;display:none}
+.sheet .brand{font-size:22px;font-weight:700;letter-spacing:.07em}
+.sheet .title{font-size:18px;margin:4px 0 12px}
+.sheet .photos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.sheet .photo-card{border:1px solid #ddd;padding:8px}
+.sheet .photo-label{font-size:14px;font-weight:bold;margin-bottom:6px}
+.sheet .photo-card img{width:100%;height:230px;object-fit:cover;display:block;background:#eee}
+.sheet .row{border-top:1px solid #ddd;padding:8px 0;font-size:14px;line-height:1.4}
+.sheet .stars{color:#9b7a3e;font-size:17px}
+.small{font-size:13px;color:#666;line-height:1.5}
+@media(max-width:640px){
+  .grid,.photo-grid,.sheet .photos{grid-template-columns:1fr}
+  .preview{height:220px}
+  .sheet .photo-card img{height:220px}
+  .wrap{padding:12px}
+}
+@media print{
+  @page{size:A4 portrait;margin:7mm}
+  body{background:#fff}
+  header,.card,.small{display:none!important}
+  .wrap{padding:0;margin:0;max-width:none}
+  #sheet{display:block!important;border:1.2mm solid #222!important;margin:0!important;padding:6mm!important;height:283mm!important;overflow:hidden!important}
+  .sheet .brand{font-size:16pt}
+  .sheet .title{font-size:12pt;margin-bottom:2mm}
+  .sheet .photos{grid-template-columns:1fr 1fr;gap:2mm;margin:2mm 0}
+  .sheet .photo-card{padding:1.5mm}
+  .sheet .photo-label{font-size:8.5pt;margin-bottom:1mm}
+  .sheet .photo-card img{height:52mm}
+  .sheet .row{font-size:8.8pt;padding:1.5mm 0;line-height:1.25}
+  .sheet .stars{font-size:11pt}
+}
+
+.sheet .proposal-list{margin:0;padding:0;list-style:none}
+.sheet .proposal-list li{border-bottom:1px solid #ddd;padding:5px 0;font-size:13px;line-height:1.35}
+.sheet .proposal-list b{display:block;font-size:13.5px}
+.sheet .proposal-list span{color:#444}
+@media print{
+  .sheet .proposal-list li{font-size:8.5pt;padding:1mm 0}
+  .sheet .proposal-list b{font-size:9pt}
+}
+
+
+.sheet .cycle-box{border:1px solid #222;padding:6px;margin-top:4px;background:#fbfaf7}
+@media print{.sheet .cycle-box{padding:1.5mm;margin-top:1mm}}
+
+
+/* iPad店頭利用向け */
+@media (min-width: 768px) and (max-width: 1190px){
+  .wrap{max-width:1024px;padding:22px}
+  h1{font-size:28px;padding:22px 22px 4px}
+  .subhead{font-size:16px;padding:0 22px 18px}
+  .card{padding:22px;margin:18px 0;border-radius:22px}
+  h2{font-size:22px}
+  .grid{grid-template-columns:1fr 1fr;gap:13px}
+  label.choice{font-size:19px;padding:16px;border-radius:16px}
+  input[type=checkbox],input[type=radio]{transform:scale(1.35);margin-right:12px}
+  input[type=text],textarea{font-size:20px;padding:16px;border-radius:16px}
+  button{font-size:21px;padding:18px;border-radius:18px}
+  .photo-grid{gap:16px}
+  .preview{height:310px}
+  .sheet{padding:22px;border-radius:0}
+  .sheet .brand{font-size:28px}
+  .sheet .title{font-size:22px}
+  .sheet .photo-card img{height:300px}
+  .sheet .row{font-size:17px}
+}
+
+/* 横向きiPad */
+@media (min-width: 1024px){
+  .wrap{max-width:1080px}
+  .photo-grid{grid-template-columns:1fr 1fr}
+  .sheet .photos{grid-template-columns:1fr 1fr}
+}
+
+/* iPadで入力時ズーム防止 */
+input, textarea, select, button { font-size:16px; }
+
+
+/* iPadでボタン反応を安定させる */
+.sticky-actions{position:fixed;left:0;right:0;bottom:0;background:rgba(247,243,236,.96);backdrop-filter:blur(8px);border-top:1px solid #e5ddd2;padding:10px;z-index:9999}
+.sticky-actions-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.sticky-actions button{font-size:20px;padding:18px;border-radius:18px;min-height:58px}
+body{padding-bottom:96px}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:760px){.sticky-actions-inner{grid-template-columns:1fr}body{padding-bottom:210px}}
+@media print{.sticky-actions{display:none!important}body{padding-bottom:0!important}}
+
+</style>
+</head>
+<body>
+<header>
+  <h1>FORM FOLLOWS FUNCTION</h1>
+  <div class="subhead">写真取り込み＋美髪診断アンケート｜iPad対応</div>
+</header>
+
+<main class="wrap">
+  <div class="card">
+    <h2>iPadでの使い方</h2>
+    <p class="small">Safariで開き、共有ボタンから「ホーム画面に追加」するとアプリのように使えます。写真は「写真ライブラリ」または「写真を撮る」から選択できます。</p>
+  </div>
+  <div class="card">
+    <h2>お客様情報</h2>
+    <input id="name" type="text" placeholder="お客様名">
+    <br><br>
+    <textarea id="comment" rows="3" placeholder="施術コメント・メモ"></textarea>
+  </div>
+
+  <div class="card">
+    <h2>写真を取り込む</h2>
+    <div class="photo-grid">
+      <div class="photo-box">
+        <b>Before｜施術前</b>
+        <input id="beforeInput" type="file" accept="image/*">
+        <img id="beforePreview" class="preview">
+      </div>
+      <div class="photo-box">
+        <b>After｜施術後</b>
+        <input id="afterInput" type="file" accept="image/*">
+        <img id="afterPreview" class="preview">
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>1. 美容室に行く頻度</h2>
+    <div class="grid">
+      <label class="choice"><input type="radio" name="visit" value="1ヶ月以内">1ヶ月以内</label>
+      <label class="choice"><input type="radio" name="visit" value="1.5ヶ月">1.5ヶ月</label>
+      <label class="choice"><input type="radio" name="visit" value="2ヶ月">2ヶ月</label>
+      <label class="choice"><input type="radio" name="visit" value="3ヶ月">3ヶ月</label>
+      <label class="choice"><input type="radio" name="visit" value="半年以上">半年以上</label>
+      <label class="choice"><input type="radio" name="visit" value="決まっていない">決まっていない</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. 髪の悩み</h2>
+    <div class="grid">
+      <label class="choice"><input type="checkbox" name="worry" value="うねり">うねり</label>
+      <label class="choice"><input type="checkbox" name="worry" value="広がり">広がり</label>
+      <label class="choice"><input type="checkbox" name="worry" value="パサつき">パサつき</label>
+      <label class="choice"><input type="checkbox" name="worry" value="ツヤ不足">ツヤ不足</label>
+      <label class="choice"><input type="checkbox" name="worry" value="白髪">白髪</label>
+      <label class="choice"><input type="checkbox" name="worry" value="ボリューム不足">ボリューム不足</label>
+      <label class="choice"><input type="checkbox" name="worry" value="朝まとまらない">朝まとまらない</label>
+      <label class="choice"><input type="checkbox" name="worry" value="雨の日に広がる">雨の日に広がる</label>
+      <label class="choice"><input type="checkbox" name="worry" value="枝毛・切れ毛">枝毛・切れ毛</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>3. 生活習慣</h2>
+    <div class="grid">
+      <label class="choice"><input type="checkbox" name="life" value="紫外線を浴びることが多い">紫外線が多い</label>
+      <label class="choice"><input type="checkbox" name="life" value="汗をかきやすい">汗をかきやすい</label>
+      <label class="choice"><input type="checkbox" name="life" value="忙しくて髪に時間をかけられない">髪に時間をかけられない</label>
+      <label class="choice"><input type="checkbox" name="life" value="湿気で髪が崩れやすい">湿気で崩れやすい</label>
+      <label class="choice"><input type="checkbox" name="life" value="外食・コンビニが多い">外食・コンビニが多い</label>
+      <label class="choice"><input type="checkbox" name="life" value="睡眠不足が多い">睡眠不足が多い</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>4. 髪のケア状況</h2>
+    <div class="grid">
+      <label class="choice"><input type="checkbox" name="care" value="市販シャンプー">市販シャンプー</label>
+      <label class="choice"><input type="checkbox" name="care" value="サロンシャンプー">サロンシャンプー</label>
+      <label class="choice"><input type="checkbox" name="care" value="自然乾燥が多い">自然乾燥が多い</label>
+      <label class="choice"><input type="checkbox" name="care" value="半乾きで寝ることがある">半乾きで寝る</label>
+      <label class="choice"><input type="checkbox" name="care" value="アイロンを毎日使う">アイロンを毎日使う</label>
+      <label class="choice"><input type="checkbox" name="care" value="ホームケアはほぼしていない">ホームケアほぼなし</label>
+      <label class="choice"><input type="checkbox" name="care" value="オイル・ミルクを使う">オイル・ミルクを使う</label>
+      <label class="choice"><input type="checkbox" name="care" value="トリートメントを毎日使う">トリートメントを毎日使う</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>5. カラー・施術履歴</h2>
+    <div class="grid">
+      <label class="choice"><input type="checkbox" name="history" value="白髪染め">白髪染め</label>
+      <label class="choice"><input type="checkbox" name="history" value="カラー">カラー</label>
+      <label class="choice"><input type="checkbox" name="history" value="ハイライト">ハイライト</label>
+      <label class="choice"><input type="checkbox" name="history" value="ブリーチ">ブリーチ</label>
+      <label class="choice"><input type="checkbox" name="history" value="縮毛矯正">縮毛矯正</label>
+      <label class="choice"><input type="checkbox" name="history" value="パーマ">パーマ</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>6. 理想の髪</h2>
+    <div class="grid">
+      <label class="choice"><input type="radio" name="goal" value="乾かすだけでまとまる髪">乾かすだけでまとまる髪</label>
+      <label class="choice"><input type="radio" name="goal" value="自然なツヤがある髪">自然なツヤがある髪</label>
+      <label class="choice"><input type="radio" name="goal" value="若々しく見える髪">若々しく見える髪</label>
+      <label class="choice"><input type="radio" name="goal" value="雨の日も広がりにくい髪">雨の日も広がりにくい髪</label>
+      <label class="choice"><input type="radio" name="goal" value="白髪染めを続けても綺麗な髪">白髪染めを続けても綺麗な髪</label>
+      <label class="choice"><input type="radio" name="goal" value="人に褒められる髪">人に褒められる髪</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>集計</h2>
+    <p class="small">画面下の固定ボタンから「集計する」「印刷」「リセット」を操作してください。</p>
+  </div>
+
+  <div id="sheet" class="sheet"></div>
+</main>
+<div class="sticky-actions">
+  <div class="sticky-actions-inner">
+    <button id="calcBtn" type="button">集計する</button>
+    <button id="printBtn" class="sub" type="button">印刷</button>
+    <button id="resetBtn" class="light" type="button">リセット</button>
+  </div>
+</div>
+
+<script>
+var beforeImage = "";
+var afterImage = "";
+
+function esc(s){
+  return String(s || '').replace(/[&<>"']/g,function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]
+  });
+}
+function checked(name){
+  return Array.prototype.slice.call(document.querySelectorAll('input[name="'+name+'"]:checked')).map(function(e){return e.value});
+}
+function selected(name){
+  var e=document.querySelector('input[name="'+name+'"]:checked');
+  return e ? e.value : '未選択';
+}
+function has(arr, words){return words.some(function(w){return arr.indexOf(w)>=0})}
+function stars(n){n=Math.min(5,Math.max(1,n));return '★'.repeat(n)+'☆'.repeat(5-n)}
+
+function loadPhoto(file, previewId, type){
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    var img = document.getElementById(previewId);
+    img.src = e.target.result;
+    img.style.display = 'block';
+    if(type === 'before') beforeImage = e.target.result;
+    if(type === 'after') afterImage = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+
+function nextCycle(plan1, plan2, history){
+  var items = [];
+
+  function add(name, range, note){
+    items.push({name:name, range:range, note:note});
+  }
+
+  var planText = plan1 + ' ' + plan2 + ' ' + history.join(' ');
+
+  if(planText.indexOf('カラー') >= 0 || planText.indexOf('白髪染め') >= 0){
+    add('カラー', '30日〜45日', '根元の伸び・色落ちが気になる前の来店がおすすめです。');
+  }
+  if(planText.indexOf('ストレート') >= 0 || planText.indexOf('縮毛矯正') >= 0){
+    add('ストレート', '6ヶ月〜10ヶ月', 'クセの戻りや広がりが気になり始める前に状態確認がおすすめです。');
+  }
+  if(planText.indexOf('パーマ') >= 0){
+    add('パーマ', '30日〜45日', 'カールの扱いやすさを保つためのメンテナンスがおすすめです。');
+  }
+
+  add('カット', '30日', 'シルエットと扱いやすさを保つための基本周期です。');
+
+  // 重複削除
+  var seen = {};
+  items = items.filter(function(x){
+    if(seen[x.name]) return false;
+    seen[x.name] = true;
+    return true;
+  });
+
+  return items;
+}
+
+function analyze(){
+  var worry=checked('worry'), life=checked('life'), care=checked('care'), history=checked('history'), goal=selected('goal');
+  var color=1, straight=1, repair=1, uv=1;
+  if(has(worry,['白髪','ツヤ不足'])) color += 2;
+  if(has(history,['白髪染め','カラー','ハイライト','ブリーチ'])) color += 2;
+  if(goal.indexOf('白髪')>=0) color += 2;
+  if(has(worry,['うねり','広がり','雨の日に広がる','朝まとまらない'])) straight += 3;
+  if(has(life,['湿気で髪が崩れやすい'])) straight += 2;
+  if(goal.indexOf('まとまる')>=0 || goal.indexOf('雨の日')>=0) straight += 2;
+  if(has(worry,['パサつき','枝毛・切れ毛','ツヤ不足'])) repair += 3;
+  if(has(history,['ブリーチ','パーマ','縮毛矯正'])) repair += 2;
+  if(has(care,['自然乾燥が多い','半乾きで寝ることがある','アイロンを毎日使う','ホームケアはほぼしていない','市販シャンプー'])) repair += 2;
+  if(goal.indexOf('ツヤ')>=0 || goal.indexOf('若々しく')>=0 || goal.indexOf('褒められる')>=0) repair += 2;
+  if(has(life,['紫外線を浴びることが多い','汗をかきやすい'])) uv += 3;
+  var colorStar=Math.min(5,Math.ceil(color/2));
+  var straightStar=Math.min(5,Math.ceil(straight/2));
+  var repairStar=Math.min(5,Math.ceil(repair/2));
+
+  var planType='1回集中プラン', plan1='', plan2='', diagnosis='', talk='';
+  if(colorStar>=4 && straightStar>=4){
+    planType='2回改善プラン'; plan1='髪質改善カラー'; plan2='髪質改善ストレート';
+    diagnosis='カラー履歴と、うねり・広がりの悩みが重なっている状態です。';
+    talk='今日はカラーで土台を整えて、2〜4週間後にストレートでまとまりを作る流れが合いそうです。';
+  }else if(colorStar>=4 && repairStar>=4){
+    planType='2回改善プラン'; plan1='髪質改善カラー'; plan2='髪質改善トリートメント';
+    diagnosis='カラー履歴と、パサつき・ツヤ不足が重なっている状態です。';
+    talk='カラーを綺麗に見せる土台を作り、2〜4週間後に手触りとツヤをさらに整える提案です。';
+  }else if(straightStar>=4 && repairStar>=4){
+    planType='2回改善プラン'; plan1='髪質改善トリートメント'; plan2='髪質改善ストレート';
+    diagnosis='うねり・広がりに加えて、乾燥やダメージも出ている状態です。';
+    talk='先に髪を整えてから、2〜4週間後にストレートを行う流れが合いそうです。';
+  }else if(straightStar>=colorStar && straightStar>=repairStar){
+    plan1='髪質改善ストレート'; plan2='状態確認・必要に応じてトリートメント';
+    diagnosis='うねり・広がり・湿気による崩れが出やすい状態です。';
+    talk='髪そのものがまとまりやすい状態に整えていきましょう。';
+  }else if(colorStar>=straightStar && colorStar>=repairStar){
+    plan1='髪質改善カラー'; plan2='状態確認・必要に応じてトリートメント';
+    diagnosis='白髪染めやカラーを続けながら、ツヤ・色持ち・手触りを整えたい状態です。';
+    talk='カラーをしながら、ツヤとまとまりを落とさないように整えていきます。';
+  }else{
+    plan1='髪質改善トリートメント'; plan2='状態確認・必要に応じてカラーまたはストレート';
+    diagnosis='パサつき・ツヤ不足・枝毛や切れ毛が気になりやすい状態です。';
+    talk='今の髪に必要なケアを重ねて綺麗にしていきます。';
+  }
+
+  var products=[];
+
+  if(colorStar>=4 || has(worry,['白髪','ツヤ不足']) || has(history,['白髪染め','カラー','ハイライト'])){
+    products.push({
+      name:'髪質改善シャンプー',
+      reason:'カラー後のツヤとまとまりを保つため',
+      talk:'今日の仕上がりを家で崩さないために、まず毎日のシャンプーから整える提案です。'
+    });
+  }
+
+  if(repairStar>=4 || has(worry,['パサつき','枝毛・切れ毛']) || has(history,['ブリーチ','パーマ','縮毛矯正'])){
+    products.push({
+      name:'毛髪補強シャンプー',
+      reason:'弱った髪を補強しながら洗うため',
+      talk:'ダメージが気になる髪は、洗うたびの負担を減らすことが大切です。'
+    });
+  }
+
+  if(repairStar>=3 || has(care,['自然乾燥が多い','半乾きで寝ることがある','アイロンを毎日使う'])){
+    products.push({
+      name:'毛髪補強トリートメント',
+      reason:'手触り・ツヤ・まとまりを維持するため',
+      talk:'シャンプーと同じ系統で使うことで、サロン後の質感を保ちやすくなります。'
+    });
+  }
+
+  if(straightStar>=4 || has(worry,['うねり','広がり','雨の日に広がる','朝まとまらない'])){
+    products.push({
+      name:'リセッター',
+      reason:'朝の広がり・うねりを整えやすくするため',
+      talk:'乾かす前や朝のスタイリング前に使うことで、まとまりやすい状態を作りやすくなります。'
+    });
+  }
+
+  if(uv>=3 || has(life,['紫外線を浴びることが多い','汗をかきやすい']) || has(worry,['パサつき','ツヤ不足'])){
+    products.push({
+      name:'UV系アイテム',
+      reason:'紫外線によるパサつき・色落ちを防ぎやすくするため',
+      talk:'肌と同じように髪にもUVケアを入れると、ツヤと色持ちが続きやすくなります。'
+    });
+  }
+
+  if(products.length===0){
+    products=[
+      {name:'髪質改善シャンプー',reason:'今の状態を安定させるため',talk:'まずは毎日使うシャンプーから整えるのがおすすめです。'},
+      {name:'毛髪補強トリートメント',reason:'手触りとツヤを維持するため',talk:'無理に増やさず、基本ケアから始める提案です。'}
+    ];
+  }
+  products=products.slice(0,3);
+
+  var cycles = nextCycle(plan1, plan2, history);
+  return {worry:worry,life:life,care:care,history:history,goal:goal,visit:selected('visit'),
+          colorStar:colorStar,straightStar:straightStar,repairStar:repairStar,
+          planType:planType,plan1:plan1,plan2:plan2,diagnosis:diagnosis,talk:talk,products:products,cycles:cycles};
+}
+
+function makeSheet(){
+  var name = document.getElementById('name').value || 'お客様';
+  var comment = document.getElementById('comment').value || '';
+  var a = analyze();
+  var before = beforeImage ? '<img src="'+beforeImage+'">' : '<div class="row">写真なし</div>';
+  var after = afterImage ? '<img src="'+afterImage+'">' : '<div class="row">写真なし</div>';
+  var products = a.products.map(function(p){
+    return '<li><b>'+esc(p.name)+'</b><span>理由：'+esc(p.reason)+'</span><br><span>'+esc(p.talk)+'</span></li>';
+  }).join('');
+  var cycles = a.cycles.map(function(c){
+    return '<div class="cycle-box"><b>'+esc(c.name)+'：'+esc(c.range)+'</b><br>'+esc(c.note)+'</div>';
+  }).join('');
+  var concerns = a.worry.length ? a.worry.join('・') : '未選択';
+
+  var html = ''
+    + '<div class="brand">FORM FOLLOWS FUNCTION</div>'
+    + '<div class="title">美髪診断書</div>'
+    + '<div class="row"><b>'+esc(name)+' 様</b></div>'
+    + '<div class="photos">'
+    + '  <div class="photo-card"><div class="photo-label">Before｜施術前</div>'+before+'</div>'
+    + '  <div class="photo-card"><div class="photo-label">After｜施術後</div>'+after+'</div>'
+    + '</div>'
+    + '<div class="row"><b>診断結果</b><br>'
+    + 'カラー必要度：<span class="stars">'+stars(a.colorStar)+'</span><br>'
+    + 'まとまり必要度：<span class="stars">'+stars(a.straightStar)+'</span><br>'
+    + '補修必要度：<span class="stars">'+stars(a.repairStar)+'</span></div>'
+    + '<div class="row"><b>お悩み</b><br>'+esc(concerns)+'</div>'
+    + '<div class="row"><b>美髪改善プラン</b><br>'
+    + '1回目：'+esc(a.plan1)+'<br>2回目（2〜4週間後）：'+esc(a.plan2)+'</div>'
+    + '<div class="row"><b>次回来店周期</b><br>'+cycles+'</div>'
+    + '<div class="row"><b>現在の髪の状態</b><br>'+esc(a.diagnosis)+'</div>'
+    + '<div class="row"><b>ご提案</b><br>'+esc(a.talk)+'</div>'
+    + '<div class="row"><b>店販提案</b><br><ul class="proposal-list">'+products+'</ul></div>'
+    + '<div class="row"><b>理想の髪</b><br>'+esc(a.goal)+'</div>'
+    + (comment ? '<div class="row"><b>施術コメント</b><br>'+esc(comment)+'</div>' : '')
+    + '<div class="row">お客様の髪質とライフスタイルに合わせて、無理なく綺麗な髪を育てていくご提案です。</div>';
+  var sheet = document.getElementById('sheet');
+  sheet.innerHTML = html;
+  sheet.style.display = 'block';
+  sheet.scrollIntoView({behavior:'smooth'});
+}
+
+function clearAll(){
+  beforeImage = "";
+  afterImage = "";
+  document.querySelectorAll('input').forEach(function(i){ if(i.type==='text'||i.type==='file') i.value=''; else i.checked=false; });
+  document.querySelectorAll('textarea').forEach(function(t){t.value=''});
+  document.getElementById('beforePreview').style.display = "none";
+  document.getElementById('afterPreview').style.display = "none";
+  document.getElementById('sheet').style.display = "none";
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  var beforeInput = document.getElementById('beforeInput');
+  var afterInput = document.getElementById('afterInput');
+  var calcBtn = document.getElementById('calcBtn');
+  var printBtn = document.getElementById('printBtn');
+  var resetBtn = document.getElementById('resetBtn');
+
+  if(beforeInput){
+    beforeInput.addEventListener('change', function(e){
+      loadPhoto(e.target.files && e.target.files[0], 'beforePreview', 'before');
+    });
+  }
+  if(afterInput){
+    afterInput.addEventListener('change', function(e){
+      loadPhoto(e.target.files && e.target.files[0], 'afterPreview', 'after');
+    });
+  }
+  if(calcBtn){
+    calcBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      makeSheet();
+    });
+  }
+  if(printBtn){
+    printBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      makeSheet();
+      setTimeout(function(){ window.print(); }, 250);
+    });
+  }
+  if(resetBtn){
+    resetBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      clearAll();
+    });
+  }
+});
+
+</script>
+</body>
+</html>
